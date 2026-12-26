@@ -1,0 +1,311 @@
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background-color: var(--bg-midnight);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 24px;
+  transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out);
+}
+
+.intro-overlay--exiting {
+  opacity: 0;
+  transform: scale(1.03);
+  pointer-events: none;
+}
+
+/* Subtle ambient gold glow behind the Phoenix */
+.intro-aura {
+  position: absolute;
+  width: min(520px, 90vw);
+  height: min(520px, 90vw);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(233, 196, 106, 0.16) 0%,
+    rgba(214, 168, 75, 0.06) 42%,
+    rgba(8, 11, 18, 0) 72%
+  );
+  opacity: 0;
+  transform: scale(0.75);
+  animation: introAuraReveal 2.2s var(--ease-out) 0.55s forwards;
+  pointer-events: none;
+}
+
+/* Floating Golden Particles */
+.intro-particles {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.intro-particle {
+  position: absolute;
+  bottom: -16px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--gold-highlight) 0%, var(--gold-antique) 60%, transparent 100%);
+  opacity: 0;
+  animation: particleFloat var(--p-duration, 5s) linear var(--p-delay, 0s) infinite;
+}
+
+.intro-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Emblem reveal + Wing Spread */
+.intro-emblem-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateY(14px) scale(0.92);
+  animation: emblemFadeIn 0.9s var(--ease-out) 0.35s forwards;
+}
+
+.phoenix-emblem--animated {
+  filter: drop-shadow(0 0 18px rgba(214, 168, 75, 0.28));
+  animation: emblemGlowPulse 2.4s var(--ease-out) 0.9s forwards;
+}
+
+.phoenix-emblem--animated .phoenix-wing-left {
+  transform-origin: 95px 102px;
+  transform: scaleX(0.45) rotate(12deg);
+  opacity: 0.4;
+  animation: spreadLeftWing 1.25s var(--ease-out) 0.85s forwards;
+}
+
+.phoenix-emblem--animated .phoenix-wing-right {
+  transform-origin: 105px 102px;
+  transform: scaleX(0.45) rotate(-12deg);
+  opacity: 0.4;
+  animation: spreadRightWing 1.25s var(--ease-out) 0.85s forwards;
+}
+
+.phoenix-emblem--animated .phoenix-tail {
+  transform-origin: 100px 116px;
+  transform: scaleY(0.6);
+  opacity: 0.3;
+  animation: revealTail 1s var(--ease-out) 0.75s forwards;
+}
+
+/* Title & Tagline */
+.intro-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  font-weight: 700;
+  letter-spacing: 0.38em;
+  padding-left: 0.38em;
+  color: var(--text-warm-white);
+  opacity: 0;
+  transform: translateY(12px);
+  animation: titleReveal 1s var(--ease-out) 1.55s forwards;
+  text-shadow: 0 2px 24px rgba(214, 168, 75, 0.25);
+}
+
+.intro-divider {
+  width: 0;
+  height: 1px;
+  margin: 14px auto;
+  background: linear-gradient(90deg, transparent, var(--gold-highlight), transparent);
+  animation: dividerExpand 0.8s var(--ease-out) 1.9s forwards;
+}
+
+.intro-tagline {
+  font-family: var(--font-sans);
+  font-size: clamp(0.78rem, 1.8vw, 0.95rem);
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  padding-left: 0.34em;
+  color: var(--gold-highlight);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: taglineReveal 0.85s var(--ease-out) 2.15s forwards;
+}
+
+/* Skip Intro Button */
+.intro-skip-btn {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 3;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  background-color: rgba(36, 40, 50, 0.75);
+  border: 1px solid var(--gold-border);
+  color: var(--text-warm-white);
+  font-size: 0.82rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(8px);
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast);
+}
+
+.intro-skip-btn:hover {
+  background-color: var(--bg-charcoal);
+  border-color: var(--gold-highlight);
+  color: var(--gold-highlight);
+}
+
+/* Keyframes */
+@keyframes particleFloat {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0;
+  }
+  15% {
+    opacity: var(--p-opacity, 0.55);
+  }
+  80% {
+    opacity: var(--p-opacity, 0.45);
+  }
+  100% {
+    transform: translateY(-105vh) translateX(var(--p-drift, 20px)) scale(1.1);
+    opacity: 0;
+  }
+}
+
+@keyframes introAuraReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.75);
+  }
+  60% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+}
+
+@keyframes emblemFadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes emblemGlowPulse {
+  0% {
+    filter: drop-shadow(0 0 12px rgba(214, 168, 75, 0.2));
+  }
+  50% {
+    filter: drop-shadow(0 0 34px rgba(233, 196, 106, 0.55));
+  }
+  100% {
+    filter: drop-shadow(0 0 22px rgba(214, 168, 75, 0.36));
+  }
+}
+
+@keyframes spreadLeftWing {
+  to {
+    transform: scaleX(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes spreadRightWing {
+  to {
+    transform: scaleX(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+
+@keyframes revealTail {
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes titleReveal {
+  to {
+    opacity: 1;
+    letter-spacing: 0.28em;
+    padding-left: 0.28em;
+    transform: translateY(0);
+  }
+}
+
+@keyframes dividerExpand {
+  to {
+    width: min(240px, 60vw);
+  }
+}
+
+@keyframes taglineReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Reduced Motion Accessibility */
+.intro-overlay--reduced .intro-aura,
+.intro-overlay--reduced .intro-emblem-wrap,
+.intro-overlay--reduced .intro-title,
+.intro-overlay--reduced .intro-tagline,
+.intro-overlay--reduced .phoenix-wing-left,
+.intro-overlay--reduced .phoenix-wing-right,
+.intro-overlay--reduced .phoenix-tail {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+.intro-overlay--reduced .intro-divider {
+  animation: none !important;
+  width: min(240px, 60vw);
+}
+
+.intro-overlay--reduced .intro-particles {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-aura,
+  .intro-emblem-wrap,
+  .intro-title,
+  .intro-tagline,
+  .phoenix-wing-left,
+  .phoenix-wing-right,
+  .phoenix-tail {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .intro-divider {
+    animation: none !important;
+    width: min(240px, 60vw);
+  }
+  .intro-particles {
+    display: none;
+  }
+}
+
+@media (max-width: 600px) {
+  .intro-skip-btn {
+    bottom: 20px;
+    right: 20px;
+    padding: 8px 14px;
+    font-size: 0.75rem;
+  }
+}
